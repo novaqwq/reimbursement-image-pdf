@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>票册 · 报销影像自动整理与 PDF 生成</title>
+    <meta
+      name="description"
+      content="本机识别报销单和支付凭证，核对配对、整理顺序并生成合并 PDF。"
+    />
+    <link rel="icon" href="logo.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="vendor/pdf.min.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="wrap barinner">
+        <div class="brand">
+          <img src="logo.svg" width="35" height="35" alt="" />票册
+        </div>
+        <nav aria-label="主导航">
+          <button data-act="home" class="active">
+            <span data-icon="board"></span>整理工作台
+          </button>
+          <button data-act="history">
+            <span data-icon="history"></span>处理记录
+          </button>
+        </nav>
+        <div class="right">
+          <button class="shield" data-act="privacy">
+            <span data-icon="shield"></span><span>仅在本机处理</span>
+          </button>
+          <button
+            class="icon"
+            data-act="help"
+            aria-label="使用帮助"
+            title="使用帮助"
+          >
+            <span data-icon="help"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <p id="storage" class="warning" role="alert" hidden></p>
+      <section id="work">
+        <div class="heading">
+          <div class="titlebox">
+            <h1>报销影像整理</h1>
+            <button
+              class="batch"
+              data-act="batches"
+              aria-label="切换或重命名批次"
+            >
+              <span id="batchName">当前批次</span><span data-icon="chev"></span>
+            </button>
+          </div>
+          <div class="actions">
+            <button data-act="new" class="btn">
+              <span data-icon="plus"></span>新建批次
+            </button>
+            <button data-act="export" id="export" class="btn main" disabled>
+              <span data-icon="download"></span>导出 PDF
+            </button>
+          </div>
+        </div>
+        <div id="demoBanner" hidden class="demoBanner">
+          这是合成示例批次，仅供演示。处理自己的资料时请新建批次。<button
+            data-act="new"
+            class="linkbtn"
+          >
+            新建批次
+          </button>
+        </div>
+        <section id="drop" aria-label="图片上传区">
+          <img class="folder" src="folder.svg" alt="" />
+          <div class="dropcopy">
+            <h2>拖放报销单和支付凭证到这里</h2>
+            <p>支持 JPG、PNG、WebP，单张不超过 20 MB</p>
+          </div>
+          <div class="controls">
+            <button class="btn main" data-act="upload">
+              <span data-icon="upload"></span>选择图片
+            </button>
+            <button class="btn light" data-act="demo">
+              <span data-icon="sample"></span>试用示例
+            </button>
+          </div>
+          <input
+            hidden
+            type="file"
+            multiple
+            id="files"
+            accept="image/png,image/jpeg,image/webp"
+          />
+        </section>
+        <div id="status" role="status" hidden></div>
+        <div id="messages" hidden class="warning" role="alert"></div>
+        <div class="panes">
+          <section class="panel" id="classify" aria-label="分类结果"></section>
+          <section
+            class="panel"
+            id="pairs"
+            aria-label="配对工作区与 PDF 预览"
+          ></section>
+        </div>
+      </section>
+      <section id="history" hidden></section>
+      <footer>
+        <span id="save"></span
+        ><button data-act="privacy" class="linkbtn">本机存储与清除</button>
+      </footer>
+    </main>
+    <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <noscript>此工具需要 JavaScript 才能在本机识别图片和生成 PDF。</noscript>
+  </body>
+</html>

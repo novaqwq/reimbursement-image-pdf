@@ -1,0 +1,21 @@
+{
+  "name": "reimbursement-image-pdf",
+  "version": "1.0.0",
+  "description": "票册 · 报销影像整理与 PDF 生成",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "node scripts/assets.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "verify": "node tests/workflow.mjs"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.22.0",
+    "pdf-lib": "1.17.1",
+    "pdfmarkdown-ppocrv5-models": "1.0.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.80",
+    "fake-indexeddb": "6.2.4"
+  }
+}

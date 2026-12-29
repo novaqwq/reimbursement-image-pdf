@@ -1,0 +1,16 @@
+node_modules/
+dist/vendor/
+.sites-runtime/
+.env*
+*.pdf
+*.zip
+*.log
+.local/
+.DS_Store
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.heic
+*.key
+*.pem
